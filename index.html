@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODUL INTERAKTIF IPAS Kelas VI - Bab 5: Energi untuk Masa Depan</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --secondary: #0284c7;
+    --secondary-light: #e0f2fe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --danger: #e11d48;
+    --danger-light: #ffe4e6;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --bg: #f0fdf4;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 50%, #fefce8 100%);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* Header & Watermark Top */
+  header.app-header {
+    background: linear-gradient(120deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    box-shadow: 0 4px 20px rgba(2, 132, 199, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title h1 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .brand-title p {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-top {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-top:hover {
+    background: #ffffff;
+    color: var(--primary-dark);
+  }
+
+  /* Progress Bar */
+  .progress-wrapper {
+    max-width: 1120px;
+    margin: 14px auto 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  .progress-info {
+    max-width: 1120px;
+    margin: 6px auto 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+
+  .progress-bar-fill {
+    height: 10px;
+    background: linear-gradient(90deg, #fde047, #4ade80);
+    border-radius: 999px;
+    width: 16%;
+    transition: width 0.4s ease;
+  }
+
+  /* Watermark Bar */
+  .watermark-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  .watermark-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .watermark-edit-btn {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: none;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .watermark-edit-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Navigation Tabs */
+  nav.module-nav {
+    max-width: 1120px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-tab {
+    flex: 1 1 150px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .nav-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+  }
+
+  .nav-tab.visited::after {
+    content: " ✓";
+    font-weight: 800;
+  }
+
+  /* Main Container */
+  main.container {
+    max-width: 1120px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  .section-panel {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .section-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(203, 213, 225, 0.6);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .bg-teal { background: var(--primary-light); color: var(--primary-dark); }
+  .bg-sky { background: var(--secondary-light); color: var(--secondary); }
+  .bg-amber { background: var(--accent-light); color: #b45309; }
+  .bg-rose { background: var(--danger-light); color: var(--danger); }
+  .bg-green { background: var(--success-light); color: var(--success); }
+
+  h2.section-title {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+
+  h3.sub-title {
+    font-size: 1.15rem;
+    color: var(--secondary);
+    font-weight: 700;
+    margin: 18px 0 10px;
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    margin: 10px 0 16px 22px;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 8px;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  /* Badges & Keywords */
+  .keyword-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .keyword-pill {
+    background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .keyword-pill:hover {
+    transform: scale(1.05);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .keyword-desc-box {
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 16px 20px;
+    border-radius: 14px;
+    margin: 14px 0;
+  }
+
+  .callout-amber {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 5px solid #f59e0b;
+  }
+
+  .callout-sky {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 5px solid #0284c7;
+  }
+
+  .callout-teal {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 5px solid #0d9488;
+  }
+
+  .callout-rose {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 5px solid #e11d48;
+  }
+
+  /* Tables */
+  .table-responsive {
+    overflow-x: auto;
+    margin: 14px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+
+  table.data-table th {
+    background: #0f766e;
+    color: #fff;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+  }
+
+  table.data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Visual SVG Container */
+  .visual-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    margin: 16px 0;
+  }
+
+  .visual-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .visual-caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* Interactive Simulator Controls */
+  .sim-panel {
+    background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+    border: 2px solid #7dd3fc;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 18px 0;
+  }
+
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .sim-btn {
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    color: #0369a1;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sim-btn.active, .sim-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  .sim-result {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #bae6fd;
+    margin-top: 12px;
+  }
+
+  /* Energy Source Cards */
+  .energy-item {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .energy-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+  }
+
+  .energy-item h4 {
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    margin: 8px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Guided Practice (Latihan Terbimbing) */
+  .guided-card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .hint-box {
+    background: #fefce8;
+    border: 1px dashed #eab308;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: #854d0e;
+    margin: 10px 0;
+    display: none;
+  }
+
+  .hint-box.show {
+    display: block;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: var(--secondary);
+  }
+
+  .option-btn.correct {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 700;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: #881337;
+  }
+
+  .feedback-panel {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .feedback-panel.show {
+    display: block;
+  }
+
+  .feedback-panel.ok {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+  }
+
+  .feedback-panel.err {
+    background: #ffe4e6;
+    border: 1px solid #fda4af;
+    color: #881337;
+  }
+
+  /* Quiz / Uji Pemahaman */
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .diff-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .diff-mudah { background: #dcfce7; color: #166534; }
+  .diff-sedang { background: #fef3c7; color: #92400e; }
+  .diff-sulit { background: #ffe4e6; color: #9f1239; }
+
+  .type-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+
+  .quiz-q-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-radio-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .quiz-radio-label:hover {
+    border-color: var(--secondary);
+    background: #f0f9ff;
+  }
+
+  .quiz-radio-label input[type="radio"] {
+    margin-top: 4px;
+    transform: scale(1.2);
+    accent-color: var(--primary);
+  }
+
+  .short-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-family: inherit;
+  }
+
+  .short-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  /* Primary Action Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 2px solid #cbd5e1;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+  }
+
+  .section-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid #e2e8f0;
+  }
+
+  /* Score Dashboard */
+  .score-box {
+    background: linear-gradient(135deg, #0f766e, #0369a1);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--primary-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .score-number {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .score-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 14px 0;
+  }
+
+  .stat-pill {
+    background: rgba(255,255,255,0.18);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* Modal for Watermark Customization */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  footer.app-footer {
+    max-width: 1120px;
+    margin: 30px auto 0;
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.75);
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+    }
+    header.app-header {
+      position: static !important;
+      background: #0f766e !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header-actions, nav.module-nav, .watermark-edit-btn, .section-footer-nav, .sim-panel, #tab-latihan, #tab-kuis, .no-print {
+      display: none !important;
+    }
+    .section-panel {
+      display: block !important;
+      page-break-inside: avoid;
+      margin-bottom: 24px;
+    }
+    #sec-latihan, #sec-kuis {
+      display: none !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #94a3b8 !important;
+      break-inside: avoid;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-title h1 { font-size: 1.1rem; }
+    .match-row { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-area">
+      <div class="brand-badge">IPAS VI</div>
+      <div class="brand-title">
+        <h1>Bab 5: Energi untuk Masa Depan</h1>
+        <p>SD/MI Kelas VI (Fase C) • Kurikulum Merdeka Edisi Revisi</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-top" onclick="switchTab('sec-peta')" title="Kembali ke Menu Utama">🏠 Menu Utama</button>
+      <button class="btn-top" onclick="window.print()" title="Cetak Ringkasan Materi">🖨️ Cetak Materi</button>
+    </div>
+  </div>
+  <div class="progress-wrapper">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-info">
+    <span id="progressLabel">Progres Belajar: 17% (1/6 Bagian Selesai)</span>
+    <span id="studentStatusLabel">Mode Belajar Luring (Offline)</span>
+  </div>
+</header>
+
+<!-- WATERMARK BAR -->
+<div class="watermark-bar">
+  <div class="watermark-inner">
+    <span id="watermarkText">Dibuat oleh Siti Sundari, M.Pd. – SMPN 2 Ganeas</span>
+    <button class="watermark-edit-btn" onclick="openWatermarkModal()">✏️ Sesuaikan Nama Guru &amp; Sekolah</button>
+  </div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<nav class="module-nav" aria-label="Navigasi Materi">
+  <button class="nav-tab active visited" id="tab-peta" onclick="switchTab('sec-peta')">🗺️ 1. Peta Belajar</button>
+  <button class="nav-tab" id="tab-subA" onclick="switchTab('sec-subA')">⛏️ 2. Energi Fosil</button>
+  <button class="nav-tab" id="tab-subB" onclick="switchTab('sec-subB')">☀️ 3. Energi Terbarukan</button>
+  <button class="nav-tab" id="tab-subC" onclick="switchTab('sec-subC')">🌿 4. Energi Bersih</button>
+  <button class="nav-tab" id="tab-latihan" onclick="switchTab('sec-latihan')">🧭 5. Latihan Terbimbing</button>
+  <button class="nav-tab" id="tab-kuis" onclick="switchTab('sec-kuis')">🏆 6. Uji Pemahaman</button>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== SECTION 1: IDENTITAS & PETA PEMBELAJARAN ==================== -->
+  <section id="sec-peta" class="section-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-teal">📘</div>
+        <div>
+          <h2 class="section-title">Identitas &amp; Tujuan Pembelajaran</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Sumber: Buku Siswa IPAS SD/MI Kelas VI Edisi Revisi (Halaman 111–140)</p>
+        </div>
+      </div>
+
+      <div class="callout callout-teal">
+        <strong>🎯 Tujuan Pembelajaran:</strong>
+        <p style="margin:6px 0 0;">Pada bab ini, kamu akan <strong>mengenali dan mendefinisikan energi fosil dan energi alternatif</strong>, <strong>menganalisis penggunaan energi fosil</strong> di lingkungan tempat tinggalmu, serta <strong>menemukan pemanfaatan sumber energi alternatif</strong> dalam upaya mencegah terjadinya perubahan iklim.</p>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>❓ Pertanyaan Esensial (Pemicu Rasa Ingin Tahu):</strong>
+        <ol class="styled-list" style="margin-bottom:0;">
+          <li><strong>Apa jadinya jika sumber energi habis?</strong></li>
+          <li><strong>Bagaimana aku dapat menjaga kelestarian energi?</strong></li>
+        </ol>
+      </div>
+
+      <h3 class="sub-title">🔑 Kata Kunci Utama (Klik untuk Melihat Artinya)</h3>
+      <div class="keyword-cloud">
+        <button class="keyword-pill" onclick="showKeyword('energi fosil')">Energi Fosil</button>
+        <button class="keyword-pill" onclick="showKeyword('energi tak terbarukan')">Energi Tak Terbarukan</button>
+        <button class="keyword-pill" onclick="showKeyword('energi terbarukan')">Energi Terbarukan</button>
+        <button class="keyword-pill" onclick="showKeyword('energi alternatif')">Energi Alternatif</button>
+        <button class="keyword-pill" onclick="showKeyword('energi bersih')">Energi Bersih</button>
+      </div>
+      <div class="keyword-desc-box" id="keywordBox">
+        💡 <em>Klik salah satu kata kunci di atas untuk menampilkan pengertiannya!</em>
+      </div>
+    </div>
+
+    <!-- Peta Konsep Visual SVG -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-sky">🧠</div>
+        <div>
+          <h2 class="section-title">Peta Konsep: Energi untuk Masa Depan</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Perbandingan dua kelompok besar sumber energi di Bumi</p>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 860 400" role="img" aria-label="Peta Konsep Energi Tak Terbarukan dan Energi Terbarukan">
+          <defs>
+            <linearGradient id="gradCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0d9488"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="gradFosil" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#dc2626"/>
+            </linearGradient>
+            <linearGradient id="gradRenew" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#16a34a"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Garis Penghubung -->
+          <path d="M430 68 L215 112" stroke="#f97316" stroke-width="4" fill="none"/>
+          <path d="M430 68 L645 112" stroke="#16a34a" stroke-width="4" fill="none"/>
+
+          <!-- Kotak Pusat -->
+          <rect x="310" y="14" width="240" height="54" rx="27" fill="url(#gradCenter)"/>
+          <text x="430" y="47" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold">ENERGI</text>
+
+          <!-- Cabang Kiri: Energi Tak Terbarukan -->
+          <rect x="65" y="112" width="300" height="44" rx="14" fill="url(#gradFosil)"/>
+          <text x="215" y="139" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">Energi Tak Terbarukan</text>
+
+          <rect x="35" y="168" width="360" height="215" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <text x="50" y="192" fill="#9a3412" font-size="13" font-weight="bold">• Definisi:</text>
+          <text x="62" y="210" fill="#431407" font-size="12.5">Sulit diperbarui dan berpotensi habis.</text>
+
+          <text x="50" y="234" fill="#9a3412" font-size="13" font-weight="bold">• Sumber:</text>
+          <text x="62" y="252" fill="#431407" font-size="12.5">Energi fosil (minyak bumi, batu bara, gas alam).</text>
+
+          <text x="50" y="276" fill="#9a3412" font-size="13" font-weight="bold">• Pemanfaatan:</text>
+          <text x="62" y="294" fill="#431407" font-size="12.5">BBM kendaraan, gas memasak, pembangkit listrik.</text>
+
+          <text x="50" y="318" fill="#9a3412" font-size="13" font-weight="bold">• Kelebihan &amp; Kelemahan:</text>
+          <text x="62" y="336" fill="#15803d" font-size="12">+ Teknologi sudah umum &amp; serbaguna.</text>
+          <text x="62" y="354" fill="#b91c1c" font-size="12">- Terbentuk jutaan tahun (bisa habis) &amp; hasilkan CO₂.</text>
+
+          <!-- Cabang Kanan: Energi Terbarukan -->
+          <rect x="495" y="112" width="300" height="44" rx="14" fill="url(#gradRenew)"/>
+          <text x="645" y="139" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">Energi Terbarukan</text>
+
+          <rect x="465" y="168" width="360" height="215" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <text x="480" y="192" fill="#166534" font-size="13" font-weight="bold">• Definisi:</text>
+          <text x="492" y="210" fill="#052e16" font-size="12.5">Dapat diperbarui, ketersediaan tidak terbatas.</text>
+
+          <text x="480" y="234" fill="#166534" font-size="13" font-weight="bold">• Sumber:</text>
+          <text x="492" y="252" fill="#052e16" font-size="12.5">Matahari, angin, arus air, panas bumi, laut, biomassa.</text>
+
+          <text x="480" y="276" fill="#166534" font-size="13" font-weight="bold">• Pemanfaatan:</text>
+          <text x="492" y="294" fill="#052e16" font-size="12.5">Pembangkit listrik &amp; bahan bakar alternatif.</text>
+
+          <text x="480" y="318" fill="#166534" font-size="13" font-weight="bold">• Kelebihan &amp; Kelemahan:</text>
+          <text x="492" y="336" fill="#15803d" font-size="12">+ Ramah lingkungan &amp; cocok untuk masa depan.</text>
+          <text x="492" y="354" fill="#b91c1c" font-size="12">- Dipengaruhi cuaca &amp; biaya teknologi masih besar.</text>
+        </svg>
+        <div class="visual-caption">Diagram Peta Konsep Bab 5 IPAS Kelas VI (Diadaptasi dari Buku Siswa hlm. 113)</div>
+      </div>
+    </div>
+
+    <!-- Kisi-kisi & Urutan Pembelajaran -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-amber">📋</div>
+        <div>
+          <h2 class="section-title">Kisi-Kisi &amp; Alur Pembelajaran</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Panduan materi dan kompetensi yang akan kamu kuasai</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Subbab</th>
+              <th style="width:36%;">Pokok Bahasan</th>
+              <th style="width:46%;">Indikator Kompetensi Peserta Didik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subbab A</strong><br>Energi dari Kerak Bumi</td>
+              <td>Pembentukan energi fosil, estimasi ketersediaan, pengolahan minyak bumi, serta manfaat dan kelemahan energi fosil.</td>
+              <td>Menjelaskan proses terbentuknya minyak bumi, batu bara, dan gas alam; menganalisis ketergantungan masyarakat; serta mengidentifikasi dampak polusi CO₂ dan kerusakan lingkungan.</td>
+            </tr>
+            <tr>
+              <td><strong>Subbab B</strong><br>Energi Terbarukan untuk Masa Depan</td>
+              <td>Prinsip kerja turbin &amp; generator, 7 sumber energi terbarukan (termasuk PLTS Terapung Cirata), serta aturan SIM kendaraan listrik.</td>
+              <td>Menjelaskan cara kerja pembangkit listrik; mengidentifikasi potensi energi matahari, angin, air, laut, panas bumi, biomassa, dan hidrogen; serta memahami aturan usia 17 tahun (SIM).</td>
+            </tr>
+            <tr>
+              <td><strong>Subbab C</strong><br>Energi Bersih, Udara Bersih</td>
+              <td>Perbedaan energi terbarukan vs energi bersih, peran mencegah perubahan iklim, kendala pengembangan, dan penghematan energi.</td>
+              <td>Membedakan energi terbarukan yang bebas emisi dan yang masih menghasilkan CO₂ (biodiesel/biogas); menjelaskan tantangan cuaca/biaya/tambang; dan menerapkan perilaku hemat energi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-footer-nav">
+        <span></span>
+        <button class="btn-primary" onclick="switchTab('sec-subA')">Mulai Belajar Subbab A ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: SUBBAB A (ENERGI DARI KERAK BUMI) ==================== -->
+  <section id="sec-subA" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-amber">⛏️</div>
+        <div>
+          <h2 class="section-title">A. Energi dari Kerak Bumi</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Mengenal energi fosil, asal-usulnya, dan dampaknya bagi Bumi</p>
+        </div>
+      </div>
+
+      <p>Hampir seluruh kegiatan kita sehari-hari membutuhkan energi. Mulai dari kendaraan bermotor yang memerlukan bahan bakar minyak (BBM), kompor yang menggunakan gas elpiji untuk memasak, hingga lampu dan alat elektronik di rumah yang menyala karena energi listrik.</p>
+      <p>Ingatlah prinsip dasar energi: <strong>manusia tidak dapat menciptakan energi, melainkan mengubah energi dari satu bentuk ke bentuk lainnya</strong>. Misalnya, energi kimia dalam gas elpiji diubah menjadi energi panas (api) untuk memasak.</p>
+
+      <h3 class="sub-title">1. Bagaimana Energi Fosil Terbentuk?</h3>
+      <p>Bensin, solar, minyak tanah, dan elpiji berasal dari <strong>minyak bumi</strong>. Selain minyak bumi, terdapat pula <strong>batu bara</strong> dan <strong>gas alam</strong>. Ketiganya disebut <strong>energi fosil</strong>.</p>
+      <ul class="styled-list">
+        <li><strong>Asal Mula:</strong> Berasal dari sisa-sisa makhluk hidup (tumbuhan dan hewan purba) yang telah mati dan tertimbun oleh lapisan tanah, pasir, serta batuan sedimen selama <strong>jutaan tahun</strong>.</li>
+        <li><strong>Proses Kimiawi:</strong> Fosil yang tertimbun jauh di dalam perut Bumi mengalami tekanan tinggi dan pemanasan di kerak Bumi sehingga berubah secara kimiawi menjadi minyak bumi, batu bara, dan gas alam.</li>
+        <li><strong>Cara Pengambilan:</strong> Manusia harus menggali tambang atau mengebor sumur hingga ke lapisan kerak Bumi, baik di daratan maupun di dasar laut.</li>
+      </ul>
+
+      <!-- Ilustrasi SVG Kerak Bumi & Kilang Minyak -->
+      <div class="visual-box">
+        <svg viewBox="0 0 820 270" role="img" aria-label="Ilustrasi Lapisan Kerak Bumi dan Pengolahan Minyak Bumi">
+          <!-- Latar Kiri: Kerak Bumi -->
+          <rect x="15" y="15" width="380" height="240" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="205" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">1. Terbentuk di Kerak Bumi (Jutaan Tahun)</text>
+          
+          <!-- Lapisan Tanah -->
+          <rect x="35" y="55" width="340" height="35" fill="#86efac"/>
+          <text x="205" y="77" text-anchor="middle" font-size="12" fill="#14532d" font-weight="bold">Permukaan Bumi (Hutan / Laut Purba)</text>
+          
+          <rect x="35" y="90" width="340" height="45" fill="#d97706"/>
+          <text x="205" y="117" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">Lapisan Pasir &amp; Batuan Sedimen</text>
+          
+          <rect x="35" y="135" width="340" height="50" fill="#78350f"/>
+          <text x="205" y="164" text-anchor="middle" font-size="12" fill="#fef3c7" font-weight="bold">Tekanan &amp; Pemanasan Kerak Bumi</text>
+          
+          <rect x="35" y="185" width="340" height="52" rx="6" fill="#1e293b"/>
+          <text x="205" y="208" text-anchor="middle" font-size="12" fill="#38bdf8" font-weight="bold">Cadangan Energi Fosil:</text>
+          <text x="205" y="226" text-anchor="middle" font-size="12" fill="#fde047">Minyak Bumi • Batu Bara • Gas Alam</text>
+
+          <!-- Panah Tengah -->
+          <path d="M402 135 L425 135" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+          <!-- Latar Kanan: Kilang Minyak -->
+          <rect x="430" y="15" width="375" height="240" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="617" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#075985">2. Pengolahan di Kilang Minyak</text>
+          <text x="617" y="62" text-anchor="middle" font-size="12" fill="#334155">Minyak bumi (hitam pekat) dipanaskan suhu tinggi:</text>
+
+          <rect x="450" y="76" width="160" height="34" rx="8" fill="#0284c7"/>
+          <text x="530" y="97" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Gas Elpiji (LPG)</text>
+
+          <rect x="625" y="76" width="160" height="34" rx="8" fill="#0ea5e9"/>
+          <text x="705" y="97" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Bensin &amp; Solar (BBM)</text>
+
+          <rect x="450" y="122" width="160" height="34" rx="8" fill="#0d9488"/>
+          <text x="530" y="143" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Minyak Tanah &amp; Oli</text>
+
+          <rect x="625" y="122" width="160" height="34" rx="8" fill="#14b8a6"/>
+          <text x="705" y="143" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Aspal Jalan Raya</text>
+
+          <rect x="450" y="168" width="335" height="36" rx="8" fill="#334155"/>
+          <text x="617" y="190" text-anchor="middle" font-size="12" fill="#fde047" font-weight="bold">Bahan Baku Plastik, Cat, dan Produk Industri</text>
+
+          <text x="617" y="232" text-anchor="middle" font-size="11.5" fill="#0369a1" font-style="italic">Satu bahan dari kerak Bumi menghasilkan beragam kebutuhan!</text>
+        </svg>
+        <div class="visual-caption">Ilustrasi Proses Pembentukan Energi Fosil &amp; Pengolahan Minyak Bumi di Kilang (hlm. 114–122)</div>
+      </div>
+
+      <h3 class="sub-title">2. Apakah Energi Fosil Dapat Habis?</h3>
+      <p>Karena membutuhkan waktu jutaan tahun untuk terbentuk kembali, energi fosil digolongkan sebagai <strong>energi tak terbarukan</strong>. Jika digunakan terus-menerus tanpa batas, persediaannya di Bumi akan habis.</p>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Jenis Energi Fosil</th>
+              <th>Estimasi Sisa Ketersediaan di Dunia</th>
+              <th>Contoh Pemanfaatan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Minyak Bumi</strong></td>
+              <td><strong>133 – 139 tahun</strong></td>
+              <td>BBM (bensin, solar), minyak tanah, elpiji, oli, aspal, plastik.</td>
+            </tr>
+            <tr>
+              <td><strong>Batu Bara</strong></td>
+              <td><strong>47 – 56 tahun</strong></td>
+              <td>Bahan bakar utama Pembangkit Listrik Tenaga Uap (PLTU).</td>
+            </tr>
+            <tr>
+              <td><strong>Gas Bumi / Alam</strong></td>
+              <td><strong>49 – 52 tahun</strong></td>
+              <td>Bahan bakar kompor gas, pembangkit listrik, dan industri.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-muted);"><em>Sumber data: Tabel 5.1 Estimasi Ketersediaan Energi Fosil di Dunia, Buku Siswa IPAS Kelas VI (hlm. 117).</em></p>
+
+      <h3 class="sub-title">3. Manfaat dan Kelemahan Energi Fosil</h3>
+      <div class="grid-2">
+        <div class="callout callout-sky">
+          <strong>✅ Manfaat Energi Fosil Saat Ini:</strong>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li>Menggerakkan mayoritas alat transportasi darat, laut, dan udara (BBM).</li>
+            <li>Menghasilkan pasokan listrik terbesar di Indonesia melalui PLTU berbahan bakar batu bara.</li>
+            <li>Memudahkan kegiatan memasak rumah tangga dengan gas elpiji dan minyak tanah.</li>
+            <li>Teknologinya sudah mapan dan mudah digunakan masyarakat luas.</li>
+          </ul>
+        </div>
+        <div class="callout callout-rose">
+          <strong>⚠️ 3 Kelemahan Utama Energi Fosil:</strong>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Berpotensi Habis:</strong> Sulit diperbarui karena butuh waktu jutaan tahun.</li>
+            <li><strong>Menyebabkan Polusi Udara:</strong> Pembakarannya melepas gas <strong>karbon dioksida (CO₂)</strong> yang memicu efek rumah kaca dan <strong>perubahan iklim</strong>.</li>
+            <li><strong>Merusak Lingkungan:</strong> Aktivitas pertambangan dapat merusak ekosistem hutan dan laut, padahal hutan sangat penting menghasilkan oksigen bagi Bumi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Simulasi Mini Subbab A: Kalkulator Survei Energi Fosil (Halaman 118) -->
+      <div class="sim-panel">
+        <h3 style="margin:0 0 8px;color:#0369a1;">🧪 Laboratorium Mini: Hitung Tingkat Ketergantungan Energi Fosil</h3>
+        <p style="font-size:0.92rem;">Dalam buku halaman 118, kita diajak menghitung persentase penggunaan energi fosil dari hasil survei 20 warga dengan rumus: <code>(Jumlah Pengguna ÷ Total Responden) × 100%</code>. Coba klik tombol skenario survei di bawah ini!</p>
+        <div class="sim-controls">
+          <button class="sim-btn active" onclick="runFossilCalc(18, 16, 4, 20, this)">Survei Desa A (20 Warga)</button>
+          <button class="sim-btn" onclick="runFossilCalc(20, 19, 1, 20, this)">Survei Kota B (20 Warga)</button>
+          <button class="sim-btn" onclick="runFossilCalc(10, 8, 0, 20, this)">Desa Mandiri Biogas C (20 Warga)</button>
+        </div>
+        <div class="sim-result" id="fossilCalcResult">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-secondary" onclick="switchTab('sec-peta')">⬅️ Peta Belajar</button>
+        <button class="btn-primary" onclick="switchTab('sec-subB')">Lanjut ke Subbab B ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: SUBBAB B (ENERGI TERBARUKAN) ==================== -->
+  <section id="sec-subB" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green">☀️</div>
+        <div>
+          <h2 class="section-title">B. Energi Terbarukan untuk Masa Depan</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Mengenal pembangkit listrik dan 7 sumber energi alternatif dari alam</p>
+        </div>
+      </div>
+
+      <p>Karena energi fosil dapat habis dan mencemari lingkungan, manusia mengembangkan <strong>energi terbarukan (energi alternatif)</strong>, yaitu sumber energi pengganti energi fosil yang berasal dari alam, dapat diperbarui, dan ketersediaannya tidak terbatas. Sumber energinya gratis di alam (seperti sinar matahari dan angin), meskipun pembuatan teknologinya membutuhkan biaya.</p>
+
+      <h3 class="sub-title">1. Bagaimana Pembangkit Listrik Bekerja?</h3>
+      <p>Pada prinsipnya, energi listrik dihasilkan dari putaran <strong>generator listrik</strong>. Generator ini berputar karena digerakkan oleh <strong>turbin</strong>. Pada PLTU, panas batu bara mendidihkan air hingga menghasilkan uap untuk memutar turbin. Pada pembangkit energi terbarukan, kekuatan alam (seperti aliran air deras, angin, atau uap panas bumi) dipakai untuk memutar turbin.</p>
+
+      <!-- SVG Turbin Generator & PLTS Cirata -->
+      <div class="visual-box">
+        <svg viewBox="0 0 820 210" role="img" aria-label="Skema Turbin ke Generator dan Contoh PLTS Terapung Cirata">
+          <!-- Alur Pembangkit Listrik -->
+          <rect x="20" y="20" width="170" height="80" rx="12" fill="#0284c7"/>
+          <text x="105" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Sumber Energi</text>
+          <text x="105" y="74" text-anchor="middle" fill="#e0f2fe" font-size="11.5">(Air / Angin / Uap Panas)</text>
+
+          <path d="M195 60 L235 60" stroke="#0f766e" stroke-width="4"/>
+          <polygon points="235,53 248,60 235,67" fill="#0f766e"/>
+
+          <rect x="252" y="20" width="160" height="80" rx="12" fill="#0d9488"/>
+          <text x="332" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">TURBIN BERPUTAR</text>
+          <text x="332" y="74" text-anchor="middle" fill="#ccfbf1" font-size="11.5">(Energi Gerak)</text>
+
+          <path d="M417 60 L457 60" stroke="#0f766e" stroke-width="4"/>
+          <polygon points="457,53 470,60 457,67" fill="#0f766e"/>
+
+          <rect x="474" y="20" width="170" height="80" rx="12" fill="#f59e0b"/>
+          <text x="559" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">GENERATOR</text>
+          <text x="559" y="74" text-anchor="middle" fill="#fef3c7" font-size="11.5">(Ubah Gerak → Listrik)</text>
+
+          <path d="M649 60 L685 60" stroke="#0f766e" stroke-width="4"/>
+          <polygon points="685,53 698,60 685,67" fill="#0f766e"/>
+
+          <rect x="702" y="20" width="98" height="80" rx="12" fill="#16a34a"/>
+          <text x="751" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">LISTRIK</text>
+          <text x="751" y="74" text-anchor="middle" fill="#dcfce7" font-size="11.5">Ke Rumah</text>
+
+          <!-- Highlight PLTS Cirata -->
+          <rect x="20" y="118" width="780" height="75" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+          <text x="410" y="143" text-anchor="middle" fill="#854d0e" font-size="13.5" font-weight="bold">🇮🇩 Tahukah Kamu? PLTS Terapung Cirata, Jawa Barat</text>
+          <text x="410" y="164" text-anchor="middle" fill="#713f12" font-size="12.5">Diresmikan tahun 2023 dan merupakan PLTS terapung nomor 3 terbesar di dunia! Mengapung di atas waduk</text>
+          <text x="410" y="182" text-anchor="middle" fill="#713f12" font-size="12.5">untuk mengatasi keterbatasan lahan darat. Di Nusa Penida Bali, 24% listrik juga sudah berasal dari PLTS.</text>
+        </svg>
+        <div class="visual-caption">Prinsip Kerja Turbin &amp; Generator Pembangkit Listrik serta Fakta PLTS Terapung Cirata (hlm. 111, 124, 126)</div>
+      </div>
+
+      <h3 class="sub-title">2. Tujuh Sumber Energi Terbarukan dari Alam</h3>
+      <div class="grid-3">
+        <div class="energy-item">
+          <h4>☀️ 1. Sinar Matahari</h4>
+          <p style="font-size:0.9rem;margin:0;">Sumber cahaya terbesar di Bumi. Diubah menjadi listrik menggunakan <strong>panel surya (sel surya)</strong> dan dipakai untuk memanaskan air.</p>
+        </div>
+        <div class="energy-item">
+          <h4>🌬️ 2. Angin</h4>
+          <p style="font-size:0.9rem;margin:0;">Angin berhembus memutar kincir angin raksasa (PLTB), lalu kincir memutar generator untuk menghasilkan listrik.</p>
+        </div>
+        <div class="energy-item">
+          <h4>💧 3. Arus Air</h4>
+          <p style="font-size:0.9rem;margin:0;">Air sungai atau air terjun yang mengalir deras memutar turbin dan menghasilkan listrik melalui generator (PLTA).</p>
+        </div>
+        <div class="energy-item">
+          <h4>🌊 4. Energi Laut</h4>
+          <p style="font-size:0.9rem;margin:0;">Gelombang dan pasang surut air laut dimanfaatkan menjadi sumber listrik. Sangat cocok untuk wilayah dekat pantai.</p>
+        </div>
+        <div class="energy-item">
+          <h4>🌋 5. Panas Bumi</h4>
+          <p style="font-size:0.9rem;margin:0;">Panas dari dalam kerak Bumi menghasilkan uap untuk menggerakkan turbin listrik (PLTP), menggantikan batu bara pada PLTU.</p>
+        </div>
+        <div class="energy-item">
+          <h4>🌱 6. Biomassa</h4>
+          <p style="font-size:0.9rem;margin:0;">Bahan bakar dari limbah tumbuhan atau bahan organik berupa <strong>biodiesel</strong> dan <strong>biogas</strong> untuk kendaraan dan pembangkit listrik.</p>
+        </div>
+        <div class="energy-item">
+          <h4>🎈 7. Hidrogen</h4>
+          <p style="font-size:0.9rem;margin:0;">Gas ringan pengganti gas alam yang dapat dimanfaatkan untuk memasak, bahan bakar kendaraan, dan pembangkit listrik.</p>
+        </div>
+      </div>
+
+      <!-- Simulator Interaktif Potensi Energi Terbarukan -->
+      <div class="sim-panel">
+        <h3 style="margin:0 0 8px;color:#0369a1;">⚡ Simulator Potensi Alam &amp; Pembangkit Listrik Alternatif</h3>
+        <p style="font-size:0.92rem;">Pilih kondisi bentang alam suatu daerah untuk mengetahui pembangkit energi terbarukan yang paling tepat dikembangkan:</p>
+        <div class="sim-controls">
+          <button class="sim-btn active" onclick="showRenewSim('waduk', this)">🏞️ Waduk &amp; Sungai Deras</button>
+          <button class="sim-btn" onclick="showRenewSim('pantai', this)">🏖️ Pesisir Pantai &amp; Angin Kencang</button>
+          <button class="sim-btn" onclick="showRenewSim('gunung', this)">⛰️ Kawah Gunung Berapi</button>
+          <button class="sim-btn" onclick="showRenewSim('ternak', this)">🐄 Pertanian &amp; Peternakan</button>
+        </div>
+        <div class="sim-result" id="renewSimResult"></div>
+      </div>
+
+      <!-- Edukasi Sosial Sepeda Motor Listrik & SIM -->
+      <div class="callout callout-amber">
+        <strong>🛵 Fenomena Sosial: Sepeda Motor Listrik &amp; Aturan SIM (Halaman 129–130)</strong>
+        <p style="margin:6px 0 0;">Saat ini banyak masyarakat beralih menggunakan <strong>sepeda motor listrik</strong> karena hemat biaya tanpa bensin dan tidak mengeluarkan asap knalpot. Namun, ingatlah aturan keselamatan lalu lintas:</p>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li>Sepeda motor listrik tetap termasuk <strong>kendaraan bermotor</strong>.</li>
+          <li>Pengendara wajib memiliki <strong>Surat Izin Mengemudi (SIM)</strong> yang hanya diterbitkan bagi warga berusia <strong>17 tahun ke atas</strong>.</li>
+          <li>Siswa SD/MI belum cukup umur memiliki SIM sehingga <strong>tidak boleh mengendarainya sendiri</strong> di jalan raya dan harus dibonceng orang dewasa demi mencegah kecelakaan lalu lintas.</li>
+        </ul>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-secondary" onclick="switchTab('sec-subA')">⬅️ Subbab A</button>
+        <button class="btn-primary" onclick="switchTab('sec-subC')">Lanjut ke Subbab C ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: SUBBAB C (ENERGI BERSIH, UDARA BERSIH) ==================== -->
+  <section id="sec-subC" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-teal">🌿</div>
+        <div>
+          <h2 class="section-title">C. Energi Bersih, Udara Bersih</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Memahami energi bersih, tantangan transisi energi, dan aksi mencegah perubahan iklim</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">1. Apakah Semua Energi Terbarukan adalah Energi Bersih?</h3>
+      <p><strong>Energi bersih</strong> adalah energi yang ketika digunakan tidak menghasilkan polusi udara atau emisi gas berbahaya bagi lingkungan. Mayoritas energi terbarukan adalah energi bersih, namun ada perbedaan penting yang perlu kamu pahami:</p>
+
+      <div class="grid-2">
+        <div class="callout callout-teal">
+          <strong>✨ Energi Terbarukan &amp; Bersih (Nol Polusi Saat Dipakai):</strong>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Sinar Matahari (PLTS)</strong></li>
+            <li><strong>Angin (PLTB)</strong></li>
+            <li><strong>Arus Air (PLTA) &amp; Energi Laut</strong></li>
+          </ul>
+          <p style="margin:8px 0 0;font-size:0.9rem;">Tidak melepaskan gas karbon dioksida (CO₂) saat membangkitkan listrik sehingga udara tetap bersih dan mencegah pemanasan global.</p>
+        </div>
+        <div class="callout callout-amber">
+          <strong>♻️ Energi Terbarukan yang Masih Menghasilkan Sedikit CO₂:</strong>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Biodiesel</strong> (dari minyak nabati/limbah organik)</li>
+            <li><strong>Biogas</strong> (dari kotoran ternak/sampah organik)</li>
+          </ul>
+          <p style="margin:8px 0 0;font-size:0.9rem;">Saat dibakar tetap menghasilkan gas CO₂, namun jauh lebih baik dibanding energi fosil karena memanfaatkan limbah agar tidak menumpuk dan mencemari lingkungan.</p>
+        </div>
+      </div>
+
+      <!-- Visual Perbandingan Lingkungan -->
+      <div class="visual-box">
+        <svg viewBox="0 0 820 220" role="img" aria-label="Perbandingan Lingkungan Energi Fosil vs Energi Bersih">
+          <!-- Kiri: Lingkungan Energi Fosil -->
+          <rect x="20" y="15" width="375" height="190" rx="14" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>
+          <text x="207" y="42" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="bold">🏭 Dominasi Energi Fosil</text>
+          <text x="207" y="70" text-anchor="middle" fill="#7f1d1d" font-size="12.5">• Banyak asap kendaraan &amp; cerobong PLTU batu bara</text>
+          <text x="207" y="94" text-anchor="middle" fill="#7f1d1d" font-size="12.5">• Gas CO₂ menumpuk di atmosfer (Efek Rumah Kaca)</text>
+          <text x="207" y="118" text-anchor="middle" fill="#7f1d1d" font-size="12.5">• Suhu Bumi meningkat → Perubahan Iklim</text>
+          <text x="207" y="142" text-anchor="middle" fill="#7f1d1d" font-size="12.5">• Memicu kemarau panjang &amp; cuaca ekstrem</text>
+          <rect x="65" y="160" width="285" height="30" rx="8" fill="#dc2626"/>
+          <text x="207" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Udara Tercemar &amp; Sumber Energi Menipis</text>
+
+          <!-- Kanan: Lingkungan Energi Bersih -->
+          <rect x="425" y="15" width="375" height="190" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+          <text x="612" y="42" text-anchor="middle" fill="#166534" font-size="14" font-weight="bold">🌳 Kota Masa Depan Energi Bersih</text>
+          <text x="612" y="70" text-anchor="middle" fill="#14532d" font-size="12.5">• Atap rumah &amp; waduk dipasang panel surya (PLTS)</text>
+          <text x="612" y="94" text-anchor="middle" fill="#14532d" font-size="12.5">• Kincir angin &amp; turbin air memasok listrik bersih</text>
+          <text x="612" y="118" text-anchor="middle" fill="#14532d" font-size="12.5">• Emisi karbon turun drastis → Mencegah Perubahan Iklim</text>
+          <text x="612" y="142" text-anchor="middle" fill="#14532d" font-size="12.5">• Warga rajin bersepeda &amp; hemat listrik</text>
+          <rect x="470" y="160" width="285" height="30" rx="8" fill="#16a34a"/>
+          <text x="612" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Udara Segar, Sehat &amp; Energi Lestari</text>
+        </svg>
+        <div class="visual-caption">Perbandingan Dampak Lingkungan Energi Fosil vs. Masa Depan Energi Bersih (hlm. 131–135)</div>
+      </div>
+
+      <h3 class="sub-title">2. Banyak Manfaatnya, Mengapa Belum Sepenuhnya Beralih ke Energi Terbarukan?</h3>
+      <p>Meski sangat bermanfaat bagi Bumi, peralihan 100% menuju energi terbarukan menghadapi tiga tantangan nyata:</p>
+      <ol class="styled-list">
+        <li><strong>Sangat Bergantung pada Kondisi Alam &amp; Cuaca:</strong> Saat hujan atau mendung, sinar matahari berkurang sehingga listrik PLTS menurun. PLTB bergantung pada kecepatan angin, sedangkan energi laut bergantung pada ombak dan pasang surut.</li>
+        <li><strong>Biaya Penelitian &amp; Pembangunan Sangat Besar:</strong> Contohnya pada Pembangkit Listrik Tenaga Panas Bumi (seperti di Tomohon, Sulawesi), para ahli harus meneliti lokasi, mengebor sumur sangat dalam, dan membangun instalasi mahal dalam waktu lama.</li>
+        <li><strong>Dampak Lingkungan dari Bahan Baku Teknologi:</strong> Pembuatan baterai kendaraan listrik membutuhkan aktivitas pertambangan (seperti tambang nikel) yang juga dapat memengaruhi ekosistem sekitar jika tidak dikelola bijak.</li>
+      </ol>
+
+      <h3 class="sub-title">3. Aksi Nyata Pelajar: Hemat Energi Mulai Sekarang!</h3>
+      <div class="callout callout-sky">
+        <strong>💡 Karena energi fosil masih dibutuhkan selama masa pengembangan energi alternatif, yuk lakukan kebiasaan hemat energi setiap hari:</strong>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li>Mematikan lampu di siang hari dan memanfaatkan cahaya alami matahari.</li>
+          <li>Mematikan kipas angin, AC, televisi, atau keran air saat tidak digunakan.</li>
+          <li>Berjalan kaki atau bersepeda ke sekolah/tempat dekat, serta menggunakan transportasi umum.</li>
+          <li>Menggunakan gas elpiji dan listrik secukupnya serta mengingatkan keluarga dan teman.</li>
+        </ul>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-secondary" onclick="switchTab('sec-subB')">⬅️ Subbab B</button>
+        <button class="btn-primary" onclick="switchTab('sec-latihan')">Lanjut ke Latihan Terbimbing ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: LATIHAN TERBIMBING ==================== -->
+  <section id="sec-latihan" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-sky">🧭</div>
+        <div>
+          <h2 class="section-title">Latihan Terbimbing Bertahap</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Berlatih langkah demi langkah dengan petunjuk dan pembahasan langsung</p>
+        </div>
+      </div>
+      <p>Kerjakan 4 latihan bertahap di bawah ini. Jika ragu, klik tombol <strong>"💡 Lihat Petunjuk"</strong> terlebih dahulu sebelum memilih jawaban!</p>
+
+      <div id="guidedContainer"></div>
+
+      <div class="section-footer-nav">
+        <button class="btn-secondary" onclick="switchTab('sec-subC')">⬅️ Subbab C</button>
+        <button class="btn-primary" onclick="switchTab('sec-kuis')">Siap Uji Pemahaman! 🏆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: UJI PEMAHAMAN (PENILAIAN OTOMATIS) ==================== -->
+  <section id="sec-kuis" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-amber">🏆</div>
+        <div>
+          <h2 class="section-title">Uji Pemahaman Mandiri</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Soal teracak otomatis • Tingkat Mudah, Sedang, &amp; Sulit • Koreksi Otomatis</p>
+        </div>
+      </div>
+
+      <!-- Intro Screen sebelum mulai ujian -->
+      <div id="quizIntro">
+        <div class="callout callout-teal">
+          <strong>📌 Petunjuk Pengerjaan Uji Pemahaman:</strong>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li>Terdiri atas <strong>12 soal baru</strong> yang mengukur seluruh kompetensi Bab 5 (Energi Fosil, Energi Terbarukan, dan Energi Bersih).</li>
+            <li>Bentuk soal bervariasi: <strong>Pilihan Ganda</strong>, <strong>Benar–Salah</strong>, <strong>Menjodohkan</strong>, dan <strong>Isian Singkat</strong>.</li>
+            <li>Tingkat kesulitan mencakup <strong>Mudah</strong>, <strong>Sedang</strong>, dan <strong>Sulit (Penalaran)</strong>.</li>
+            <li>Urutan soal dan pilihan jawaban akan <strong>diacak setiap kali ujian dimulai</strong>.</li>
+          </ul>
+        </div>
+        <div style="margin: 16px 0;">
+          <label for="studentNameInput" style="font-weight:700;display:block;margin-bottom:6px;">Nama Peserta Didik (Opsional):</label>
+          <input type="text" id="studentNameInput" class="short-input" placeholder="Ketik namamu di sini, misal: Dara Kelas VI-A">
+        </div>
+        <button class="btn-primary" onclick="startQuiz()">🚀 Mulai Uji Pemahaman Sekarang</button>
+      </div>
+
+      <!-- Area Soal Aktif -->
+      <div id="quizActiveArea" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:12px 16px;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;">
+          <span style="font-weight:700;color:var(--primary-dark);" id="quizStudentDisplay">Peserta: Siswa Kelas VI</span>
+          <button class="btn-secondary" style="padding:6px 12px;font-size:0.85rem;" onclick="startQuiz()">🔀 Acak Ulang Soal</button>
+        </div>
+
+        <form id="quizForm" onsubmit="event.preventDefault(); gradeQuiz();">
+          <div id="quizQuestionsList"></div>
+          <div style="text-align:center;margin-top:24px;">
+            <button type="submit" class="btn-primary" style="font-size:1.08rem;padding:15px 32px;">✅ Selesai &amp; Periksa Nilai Saya</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Area Hasil & Pembahasan Otomatis -->
+      <div id="quizResultArea" style="display:none;">
+        <div class="score-box">
+          <div class="score-circle">
+            <span class="score-number" id="finalScoreNum">0</span>
+            <span style="font-size:0.75rem;font-weight:700;color:#64748b;">NILAI AKHIR</span>
+          </div>
+          <h3 id="feedbackTitle" style="font-size:1.4rem;margin-bottom:6px;">Hasil Uji Pemahaman</h3>
+          <p id="feedbackMessage" style="max-width:640px;margin:0 auto 12px;font-size:0.96rem;opacity:0.95;"></p>
+          <div class="score-stats">
+            <div class="stat-pill">✅ Benar: <span id="correctCount">0</span></div>
+            <div class="stat-pill">❌ Salah: <span id="wrongCount">0</span></div>
+            <div class="stat-pill">📊 Total Soal: <span id="totalCount">12</span></div>
+          </div>
+          <div style="margin-top:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;">
+            <button class="btn-top" style="background:#fff;color:#0f766e;" onclick="startQuiz()">🔄 Ulangi Ujian (Soal Diacak)</button>
+            <button class="btn-top" onclick="switchTab('sec-peta')">🏠 Kembali ke Menu Utama</button>
+          </div>
+        </div>
+
+        <h3 class="sub-title">📖 Kunci Jawaban &amp; Pembahasan Lengkap</h3>
+        <div id="reviewContainer"></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="app-footer">
+  <p style="margin-bottom:4px;font-weight:700;color:var(--primary-dark);" id="footerWatermark">Dibuat oleh Siti Sundari, M.Pd. – SMPN 2 Ganeas</p>
+  <p style="margin:0;">Modul Pembelajaran Interaktif IPAS SD/MI Kelas VI • Bab 5: Energi untuk Masa Depan (Sumber: Kemendikdasmen, Edisi Revisi 2025)</p>
+</footer>
+
+<!-- MODAL UBAH IDENTITAS WATERMARK -->
+<div class="modal-backdrop" id="watermarkModal">
+  <div class="modal-card">
+    <h3 style="margin-bottom:10px;color:var(--primary-dark);">✏️ Sesuaikan Identitas Modul</h3>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">Ubah nama guru dan nama sekolah yang ditampilkan pada watermark aplikasi ini.</p>
+    <div class="form-group">
+      <label for="inputTeacherName">Nama Guru:</label>
+      <input type="text" id="inputTeacherName" value="Siti Sundari, M.Pd.">
+    </div>
+    <div class="form-group">
+      <label for="inputSchoolName">Nama Sekolah:</label>
+      <input type="text" id="inputSchoolName" value="SMPN 2 Ganeas">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+      <button class="btn-secondary" onclick="closeWatermarkModal()">Batal</button>
+      <button class="btn-primary" onclick="saveWatermark()">💾 Simpan Identitas</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 1. STATE & WATERMARK ====================
+const visitedSections = new Set(['sec-peta']);
+let guidedCompleted = 0;
+let quizCompleted = false;
+
+function loadWatermark() {
+  try {
+    const savedTeacher = localStorage.getItem('ipas_bab5_teacher');
+    const savedSchool = localStorage.getItem('ipas_bab5_school');
+    if (savedTeacher && savedSchool) {
+      updateWatermarkUI(savedTeacher, savedSchool);
+      document.getElementById('inputTeacherName').value = savedTeacher;
+      document.getElementById('inputSchoolName').value = savedSchool;
+    }
+  } catch (e) {}
+}
+
+function updateWatermarkUI(teacher, school) {
+  const text = `Dibuat oleh ${teacher} – ${school}`;
+  document.getElementById('watermarkText').textContent = text;
+  document.getElementById('footerWatermark').textContent = text;
+}
+
+function openWatermarkModal() {
+  document.getElementById('watermarkModal').classList.add('open');
+}
+
+function closeWatermarkModal() {
+  document.getElementById('watermarkModal').classList.remove('open');
+}
+
+function saveWatermark() {
+  const teacher = document.getElementById('inputTeacherName').value.trim() || 'Siti Sundari, M.Pd.';
+  const school = document.getElementById('inputSchoolName').value.trim() || 'SMPN 2 Ganeas';
+  updateWatermarkUI(teacher, school);
+  try {
+    localStorage.setItem('ipas_bab5_teacher', teacher);
+    localStorage.setItem('ipas_bab5_school', school);
+  } catch (e) {}
+  closeWatermarkModal();
+}
+
+// ==================== 2. NAVIGATION & PROGRESS ====================
+function switchTab(sectionId) {
+  document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+
+  const targetSec = document.getElementById(sectionId);
+  if (targetSec) targetSec.classList.add('active');
+
+  const tabMap = {
+    'sec-peta': 'tab-peta',
+    'sec-subA': 'tab-subA',
+    'sec-subB': 'tab-subB',
+    'sec-subC': 'tab-subC',
+    'sec-latihan': 'tab-latihan',
+    'sec-kuis': 'tab-kuis'
+  };
+
+  const activeBtn = document.getElementById(tabMap[sectionId]);
+  if (activeBtn) {
+    activeBtn.classList.add('active', 'visited');
+  }
+
+  visitedSections.add(sectionId);
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  // Total 6 bagian utama (4 materi + latihan + kuis)
+  let points = visitedSections.size;
+  if (guidedCompleted >= 4) points += 0.5;
+  if (quizCompleted) points += 0.5;
+  const maxPoints = 7;
+  const pct = Math.min(100, Math.round((points / maxPoints) * 100));
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Progres Belajar: ${pct}% (${visitedSections.size}/6 Menu Dikunjungi)`;
+}
+
+// ==================== 3. INTERACTIVE KEYWORDS & SIMULATORS ====================
+const keywordDefinitions = {
+  'energi fosil': '<strong>Energi Fosil:</strong> Sumber energi yang berada di kerak Bumi, terbentuk dari sisa-sisa makhluk hidup purba yang tertimbun dan mengalami pemanasan selama jutaan tahun (contoh: minyak bumi, batu bara, dan gas alam).',
+  'energi tak terbarukan': '<strong>Energi Tak Terbarukan:</strong> Energi yang dihasilkan dari sumber daya alam yang jumlahnya terbatas dan membutuhkan waktu jutaan tahun untuk terbentuk kembali sehingga berpotensi habis.',
+  'energi terbarukan': '<strong>Energi Terbarukan:</strong> Energi yang berasal dari proses alam yang berkelanjutan, dapat diperbarui, dan ketersediaannya tidak terbatas (contoh: sinar matahari, angin, arus air, panas bumi, energi laut, biomassa, hidrogen).',
+  'energi alternatif': '<strong>Energi Alternatif:</strong> Sumber energi pengganti energi fosil yang lebih berkelanjutan untuk mengurangi ketergantungan pada bahan bakar fosil.',
+  'energi bersih': '<strong>Energi Bersih:</strong> Energi yang saat dimanfaatkan tidak menghasilkan polusi udara maupun emisi gas rumah kaca (seperti CO₂) sehingga ramah lingkungan dan membantu mencegah perubahan iklim.'
+};
+
+function showKeyword(key) {
+  const box = document.getElementById('keywordBox');
+  box.innerHTML = '💡 ' + keywordDefinitions[key];
+}
+
+function runFossilCalc(elpiji, bbm, minyakTanah, total, btnEl) {
+  if (btnEl) {
+    btnEl.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  const pElpiji = Math.round((elpiji / total) * 100);
+  const pBbm = Math.round((bbm / total) * 100);
+  const pMinyak = Math.round((minyakTanah / total) * 100);
+
+  let conclusion = '';
+  if (pElpiji >= 80 || pBbm >= 80) {
+    conclusion = '⚠️ <strong>Kesimpulan:</strong> Masyarakat di wilayah ini masih <strong>sangat bergantung pada energi fosil</strong>. Jika terjadi kelangkaan BBM atau elpiji, aktivitas memasak dan transportasi warga akan terganggu.';
+  } else {
+    conclusion = '🌱 <strong>Kesimpulan:</strong> Ketergantungan energi fosil sudah berkurang karena sebagian warga mulai memanfaatkan energi alternatif (seperti biogas untuk memasak).';
+  }
+
+  document.getElementById('fossilCalcResult').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+      <div style="background:#fff7ed;padding:10px;border-radius:10px;border:1px solid #fdba74;">
+        <div style="font-size:0.82rem;color:#9a3412;">Pengguna Gas Elpiji</div>
+        <div style="font-size:1.3rem;font-weight:800;color:#c2410c;">${pElpiji}% <span style="font-size:0.8rem;font-weight:400;">(${elpiji}/${total})</span></div>
+      </div>
+      <div style="background:#eff6ff;padding:10px;border-radius:10px;border:1px solid #93c5fd;">
+        <div style="font-size:0.82rem;color:#1e40af;">Pengguna BBM</div>
+        <div style="font-size:1.3rem;font-weight:800;color:#1d4ed8;">${pBbm}% <span style="font-size:0.8rem;font-weight:400;">(${bbm}/${total})</span></div>
+      </div>
+      <div style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-size:0.82rem;color:#334155;">Pengguna Minyak Tanah</div>
+        <div style="font-size:1.3rem;font-weight:800;color:#0f172a;">${pMinyak}% <span style="font-size:0.8rem;font-weight:400;">(${minyakTanah}/${total})</span></div>
+      </div>
+    </div>
+    <p style="margin:0;font-size:0.9rem;">${conclusion}</p>
+  `;
+}
+
+const renewScenarios = {
+  waduk: {
+    title: '🏞️ Potensi Waduk & Sungai Berarus Deras',
+    tech: 'Pembangkit Listrik Tenaga Air (PLTA) & PLTS Terapung',
+    how: 'Aliran air sungai yang deras memutar <strong>turbin air</strong> lalu menggerakkan <strong>generator listrik</strong>. Selain itu, permukaan waduk yang luas (seperti Waduk Cirata, Jawa Barat) dapat dipasangi <strong>panel surya terapung</strong> tanpa menghabiskan lahan darat!'
+  },
+  pantai: {
+    title: '🏖️ Potensi Wilayah Pesisir Pantai & Kawasan Terbuka Berangin',
+    tech: 'Pembangkit Listrik Tenaga Bayu (PLTB) & Energi Laut',
+    how: 'Angin laut yang bertiup kencang memutar baling-baling <strong>kincir angin</strong> untuk menggerakkan generator. Gelombang dan pasang surut air laut juga dapat menggerakkan turbin penghasil listrik bersih.'
+  },
+  gunung: {
+    title: '⛰️ Potensi Kawasan Kawah Gunung Berapi',
+    tech: 'Pembangkit Listrik Tenaga Panas Bumi (PLTP)',
+    how: 'Panas alami dari dalam perut Bumi memanaskan air tanah hingga menjadi uap bertekanan tinggi. Uap panas bumi ini dialirkan untuk memutar turbin dan generator listrik (contohnya di Tomohon, Sulawesi).'
+  },
+  ternak: {
+    title: '🐄 Potensi Kawasan Pertanian & Peternakan',
+    tech: 'Energi Biomassa (Biogas & Biodiesel)',
+    how: 'Kotoran ternak diolah menjadi <strong>biogas</strong> untuk menggantikan elpiji saat memasak, sedangkan limbah tumbuhan/minyak nabati diolah menjadi <strong>biodiesel</strong> sebagai pengganti solar.'
+  }
+};
+
+function showRenewSim(key, btnEl) {
+  if (btnEl) {
+    btnEl.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  const d = renewScenarios[key];
+  document.getElementById('renewSimResult').innerHTML = `
+    <h4 style="color:#0f766e;margin-bottom:6px;">${d.title}</h4>
+    <p style="margin-bottom:6px;"><strong>Teknologi Tepat Guna:</strong> <span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:6px;font-weight:700;">${d.tech}</span></p>
+    <p style="margin:0;font-size:0.92rem;"><strong>Cara Kerja:</strong> ${d.how}</p>
+  `;
+}
+
+// ==================== 4. LATIHAN TERBIMBING ====================
+const guidedData = [
+  {
+    step: 'Tahap 1 • Konsep Energi Fosil',
+    question: 'Mengapa minyak bumi, batu bara, dan gas alam digolongkan sebagai energi tak terbarukan?',
+    hint: 'Ingat kembali berapa lama waktu yang dibutuhkan sisa makhluk hidup purba di kerak Bumi untuk berubah menjadi minyak bumi atau batu bara.',
+    options: [
+      'Karena hanya ditemukan di dasar laut yang sangat dalam',
+      'Karena proses pembentukannya di kerak Bumi membutuhkan waktu jutaan tahun sehingga jumlahnya terbatas',
+      'Karena energi fosil tidak dapat diubah menjadi energi listrik maupun energi panas',
+      'Karena harganya selalu murah dan tidak pernah digunakan manusia'
+    ],
+    answer: 1,
+    explanation: 'Tepat sekali! Energi fosil terbentuk dari penimbunan dan pemanasan sisa makhluk hidup purba di kerak Bumi selama <strong>jutaan tahun</strong>. Karena waktu pembentukannya sangat lama, cadangannya terbatas dan dapat habis.'
+  },
+  {
+    step: 'Tahap 2 • Prinsip Kerja Pembangkit Listrik',
+    question: 'Pada Pembangkit Listrik Tenaga Angin (PLTB) maupun Pembangkit Listrik Tenaga Air (PLTA), komponen utama yang diputar oleh tenaga alam untuk menggerakkan generator adalah ....',
+    hint: 'Perhatikan diagram alur pada Subbab B: Sumber Alam → [Komponen X] → Generator → Listrik.',
+    options: [
+      'Panel surya',
+      'Baterai nikel',
+      'Turbin',
+      'Kilang minyak'
+    ],
+    answer: 2,
+    explanation: 'Benar! Pada PLTA, PLTB, PLTP, maupun PLTU, tenaga alam atau uap digunakan untuk memutar <strong>turbin</strong>. Putaran turbin inilah yang menggerakkan <strong>generator</strong> untuk menghasilkan energi listrik.'
+  },
+  {
+    step: 'Tahap 3 • Membedakan Energi Terbarukan dan Energi Bersih',
+    question: 'Biogas dan biodiesel termasuk energi terbarukan karena berasal dari limbah organik yang dapat diperbarui. Namun, mengapa keduanya berbeda dengan tenaga surya dan angin terkait emisi udara?',
+    hint: 'Baca kembali bagian "Apakah Energi Terbarukan Adalah Energi Bersih?" pada Subbab C.',
+    options: [
+      'Biogas dan biodiesel masih menghasilkan gas karbon dioksida (CO₂) saat dibakar, sedangkan tenaga surya dan angin tidak menghasilkan polusi udara',
+      'Biogas dan biodiesel berasal dari penambangan batu bara di dalam kerak Bumi',
+      'Tenaga surya dan angin menghasilkan asap tebal yang memicu efek rumah kaca',
+      'Biogas dan biodiesel tidak dapat digunakan sebagai bahan bakar'
+    ],
+    answer: 0,
+    explanation: 'Hebat! Tidak semua energi terbarukan 100% bebas emisi. <strong>Biodiesel dan biogas tetap menghasilkan gas CO₂</strong> saat digunakan, meskipun tetap jauh lebih baik dibanding bahan bakar fosil karena mendaur ulang limbah.'
+  },
+  {
+    step: 'Tahap 4 • Sikap Bijak & Aturan Keselamatan',
+    question: 'Reno berusia 12 tahun (kelas VI SD) ingin mengendarai sepeda motor listrik sendirian ke sekolah karena dianggap ramah lingkungan dan tidak memakai bensin. Sikap yang paling tepat sesuai aturan adalah ....',
+    hint: 'Ingat syarat usia minimal untuk memiliki Surat Izin Mengemudi (SIM) kendaraan bermotor.',
+    options: [
+      'Mendukung Reno karena sepeda motor listrik tidak memerlukan SIM',
+      'Mengingatkan Reno agar bersepeda biasa atau dibonceng orang dewasa karena sepeda motor listrik tetap kendaraan bermotor yang mewajibkan SIM (minimal usia 17 tahun)',
+      'Menyarankan Reno memakai motor bensin saja agar lebih cepat sampai',
+      'Membiarkan Reno berkendara asalkan memakai helm'
+    ],
+    answer: 1,
+    explanation: 'Luar biasa! Sepeda motor listrik tetap tergolong <strong>kendaraan bermotor</strong> sehingga pengendaranya wajib memiliki <strong>SIM (minimal usia 17 tahun)</strong>. Untuk pelajar SD, berjalan kaki, naik sepeda kayuh, atau dibonceng orang dewasa adalah pilihan yang aman dan bijak.'
+  }
+];
+
+const guidedAnsweredState = new Array(guidedData.length).fill(false);
+
+function renderGuidedPractice() {
+  const container = document.getElementById('guidedContainer');
+  container.innerHTML = guidedData.map((item, idx) => `
+    <div class="guided-card" id="gcard-${idx}">
+      <span class="step-badge">${item.step}</span>
+      <p style="font-weight:700;font-size:1.02rem;margin-bottom:10px;">${idx + 1}. ${item.question}</p>
+      <button type="button" class="watermark-edit-btn" style="margin-bottom:10px;" onclick="toggleHint(${idx})">💡 Lihat Petunjuk Pengerjaan</button>
+      <div class="hint-box" id="ghint-${idx}"><strong>Petunjuk:</strong> ${item.hint}</div>
+      <div id="gopts-${idx}">
+        ${item.options.map((opt, oIdx) => `
+          <button type="button" class="option-btn" onclick="checkGuided(${idx}, ${oIdx}, this)">
+            <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback-panel" id="gfeed-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+function toggleHint(idx) {
+  document.getElementById(`ghint-${idx}`).classList.toggle('show');
+}
+
+function checkGuided(qIdx, selectedIdx, btnEl) {
+  const item = guidedData[qIdx];
+  const optContainer = document.getElementById(`gopts-${qIdx}`);
+  const buttons = optContainer.querySelectorAll('.option-btn');
+  const feedEl = document.getElementById(`gfeed-${qIdx}`);
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add('correct');
+    else if (i === selectedIdx) b.classList.add('wrong');
+  });
+
+  if (selectedIdx === item.answer) {
+    feedEl.className = 'feedback-panel show ok';
+    feedEl.innerHTML = `<strong>🎉 Jawabanmu Benar!</strong><br>${item.explanation}`;
+  } else {
+    feedEl.className = 'feedback-panel show err';
+    feedEl.innerHTML = `<strong>🤔 Kurang Tepat, Ayo Pelajari Pembahasannya:</strong><br>${item.explanation}`;
+  }
+
+  if (!guidedAnsweredState[qIdx]) {
+    guidedAnsweredState[qIdx] = true;
+    guidedCompleted++;
+    updateProgress();
+  }
+}
+
+// ==================== 5. UJI PEMAHAMAN (BANK SOAL BARU + RANDOMIZER + AUTO GRADE) ====================
+const questionBank = [
+  // --- MUDAH (4 Soal) ---
+  {
+    id: 'q1',
+    type: 'mc',
+    difficulty: 'Mudah',
+    competency: 'Mengidentifikasi contoh energi fosil',
+    question: 'Sumber energi di bawah ini yang termasuk kelompok energi fosil dan berasal dari kerak Bumi adalah ....',
+    options: [
+      'Minyak bumi, batu bara, dan gas alam',
+      'Sinar matahari, angin, dan arus air',
+      'Panas bumi, gelombang laut, dan hidrogen',
+      'Biogas, biodiesel, dan cahaya matahari'
+    ],
+    answer: 0,
+    explanation: 'Minyak bumi, batu bara, dan gas alam merupakan energi fosil yang terbentuk dari sisa organisme purba di dalam kerak Bumi selama jutaan tahun.'
+  },
+  {
+    id: 'q2',
+    type: 'tf',
+    difficulty: 'Mudah',
+    competency: 'Memahami ketersediaan energi fosil',
+    question: 'Batu bara dan gas alam dapat terbentuk kembali hanya dalam waktu beberapa puluh tahun sehingga tidak akan pernah habis.',
+    answer: false,
+    explanation: 'Pernyataan tersebut <strong>Salah</strong>. Batu bara dan gas alam membutuhkan waktu <strong>jutaan tahun</strong> untuk terbentuk kembali. Estimasi ketersediaannya di dunia hanya sekitar 47–56 tahun (batu bara) dan 49–52 tahun (gas bumi).'
+  },
+  {
+    id: 'q3',
+    type: 'mc',
+    difficulty: 'Mudah',
+    competency: 'Mengidentifikasi pemanfaatan PLTS di Indonesia',
+    question: 'Pembangkit Listrik Tenaga Surya (PLTS) terapung di Jawa Barat yang menjadi salah satu PLTS terapung terbesar di dunia dan mengatasi keterbatasan lahan darat berada di ....',
+    options: [
+      'Waduk Cirata',
+      'Danau Toba',
+      'Pantai Pangandaran',
+      'Kawah Putih'
+    ],
+    answer: 0,
+    explanation: '<strong>PLTS Terapung Cirata</strong> di Jawa Barat diresmikan pada tahun 2023 dan merupakan PLTS terapung nomor 3 terbesar di dunia yang memanfaatkan permukaan air waduk.'
+  },
+  {
+    id: 'q4',
+    type: 'short',
+    difficulty: 'Mudah',
+    competency: 'Menyebutkan gas penyebab efek rumah kaca dari pembakaran fosil',
+    question: 'Pembakaran batu bara dan bahan bakar minyak (BBM) melepaskan gas polutan yang memicu efek rumah kaca dan perubahan iklim. Nama gas tersebut adalah karbon .... (tulis 1 kata)',
+    acceptedAnswers: ['dioksida', 'karbon dioksida', 'co2'],
+    placeholder: 'Ketik jawaban singkatmu...',
+    explanation: 'Gas yang dilepaskan dari pembakaran energi fosil dan memicu efek rumah kaca adalah <strong>karbon dioksida (CO₂)</strong>.'
+  },
+
+  // --- SEDANG (4 Soal) ---
+  {
+    id: 'q5',
+    type: 'mc',
+    difficulty: 'Sedang',
+    competency: 'Memahami proses pengolahan minyak bumi',
+    question: 'Minyak bumi mentah yang diambil dari sumur pengeboran berupa cairan hitam pekat. Agar dapat dimanfaatkan menjadi bensin, solar, elpiji, aspal, hingga bahan plastik, minyak bumi harus diolah di kilang minyak dengan cara ....',
+    options: [
+      'Dipanaskan pada suhu yang sangat tinggi',
+      'Didinginkan hingga membeku menjadi es',
+      'Dicampur dengan air laut dan pasir sedimen',
+      'Dijemur langsung di bawah sinar matahari'
+    ],
+    answer: 0,
+    explanation: 'Di dalam <strong>kilang minyak</strong>, minyak bumi mentah dipanaskan pada suhu sangat tinggi sehingga terpisah menjadi berbagai produk kebutuhan seperti bensin, solar, elpiji, oli, aspal, dan bahan baku plastik.'
+  },
+  {
+    id: 'q6',
+    type: 'match',
+    difficulty: 'Sedang',
+    competency: 'Menghubungkan sumber energi terbarukan dengan teknologinya',
+    question: 'Pasangkan sumber energi terbarukan di kolom kiri dengan pemanfaatan/teknologinya yang tepat di kolom kanan!',
+    pairs: [
+      { left: 'Kotoran ternak & limbah organik', right: 'Diolah menjadi biogas dan biodiesel' },
+      { left: 'Panas dari dalam perut Bumi', right: 'Menghasilkan uap untuk memutar turbin PLTP' },
+      { left: 'Gelombang & pasang surut air', right: 'Pembangkit listrik di wilayah pesisir pantai' }
+    ],
+    explanation: 'Limbah organik/kotoran ternak menghasilkan biomassa (biogas & biodiesel), panas dari dalam Bumi menggerakkan PLTP, dan pasang surut/ombak dimanfaatkan sebagai energi laut di daerah pantai.'
+  },
+  {
+    id: 'q7',
+    type: 'tf',
+    difficulty: 'Sedang',
+    competency: 'Menerapkan aturan keselamatan kendaraan listrik',
+    question: 'Siswa kelas VI SD diperbolehkan mengendarai sepeda motor listrik sendiri di jalan raya karena sepeda motor listrik tidak mengeluarkan asap polusi.',
+    answer: false,
+    explanation: 'Pernyataan tersebut <strong>Salah</strong>. Sepeda motor listrik tetap merupakan <strong>kendaraan bermotor</strong>. Pengendaranya wajib memiliki <strong>SIM (minimal berusia 17 tahun)</strong> demi keselamatan lalu lintas.'
+  },
+  {
+    id: 'q8',
+    type: 'short',
+    difficulty: 'Sedang',
+    competency: 'Menjelaskan komponen pembangkit listrik',
+    question: 'Pada pembangkit listrik (seperti PLTA, PLTB, dan PLTU), aliran air, angin, atau uap memutar baling-baling yang disebut turbin. Putaran turbin tersebut kemudian menggerakkan alat yang mengubah energi gerak menjadi listrik, yaitu ....',
+    acceptedAnswers: ['generator', 'generator listrik'],
+    placeholder: 'Ketik nama alatnya...',
+    explanation: '<strong>Generator</strong> adalah komponen pembangkit listrik yang berputar karena digerakkan oleh turbin untuk menghasilkan arus listrik.'
+  },
+
+  // --- SULIT / PENALARAN HOTS (4 Soal) ---
+  {
+    id: 'q9',
+    type: 'mc',
+    difficulty: 'Sulit',
+    competency: 'Menganalisis perbedaan energi terbarukan dan energi bersih',
+    question: 'Desa Sukamaju mengolah kotoran sapi menjadi biogas untuk memasak warga. Pernyataan analisis yang paling tepat mengenai penggunaan biogas tersebut adalah ....',
+    options: [
+      'Biogas termasuk energi terbarukan yang lebih baik daripada elpiji karena mendaur ulang limbah, meskipun pembakarannya masih menghasilkan sedikit gas CO₂',
+      'Biogas termasuk energi fosil karena berasal dari makhluk hidup sehingga akan habis dalam 5 tahun',
+      'Biogas sama sekali tidak menghasilkan gas CO₂ ketika dibakar di kompor sehingga 100% identik dengan panel surya',
+      'Biogas hanya dapat digunakan apabila cuaca sedang cerah dan terik matahari'
+    ],
+    answer: 0,
+    explanation: 'Sesuai materi Subbab C (hlm. 132), <strong>biogas dan biodiesel termasuk energi terbarukan yang tetap menghasilkan gas CO₂</strong> saat dibakar, tetapi tetap lebih baik daripada energi fosil karena memanfaatkan limbah agar tidak mencemari lingkungan.'
+  },
+  {
+    id: 'q10',
+    type: 'mc',
+    difficulty: 'Sulit',
+    competency: 'Mengevaluasi tantangan pengembangan energi terbarukan',
+    question: 'Suatu daerah pegunungan memiliki potensi panas bumi yang besar, namun pembangkit listriknya belum langsung terbangun secara merata. Faktor utama yang menjadi tantangan pengembangan energi panas bumi adalah ....',
+    options: [
+      'Memerlukan biaya penelitian yang besar, pengeboran sumur yang sangat dalam, dan waktu pembangunan yang lama',
+      'Panas bumi hanya muncul pada siang hari ketika matahari bersinar terik',
+      'Panas bumi menghasilkan limbah abu batu bara dalam jumlah sangat banyak',
+      'Panas bumi tidak mampu memutar turbin dan generator listrik'
+    ],
+    answer: 0,
+    explanation: 'Untuk memanfaatkan <strong>energi panas bumi</strong>, para ahli perlu melakukan survei lokasi, mengebor sumur sangat dalam ke perut Bumi, serta mengeluarkan biaya investasi besar dan waktu pembangunan yang tidak sebentar (hlm. 134).'
+  },
+  {
+    id: 'q11',
+    type: 'match',
+    difficulty: 'Sulit',
+    competency: 'Menganalisis hubungan sebab-akibat energi dan lingkungan',
+    question: 'Jodohkan fenomena energi di sebelah kiri dengan dampak atau tantangan yang menyertainya di sebelah kanan!',
+    pairs: [
+      { left: 'Cuaca hujan dan mendung berkepanjangan', right: 'Menurunkan produksi listrik pada PLTS' },
+      { left: 'Penambangan nikel untuk baterai kendaraan listrik', right: 'Berdampak pada kelestarian ekosistem sekitar tambang' },
+      { left: 'Pembakaran energi fosil secara berlebihan', right: 'Meningkatkan gas CO₂ dan memicu perubahan iklim' }
+    ],
+    explanation: 'PLTS bergantung pada intensitas sinar matahari; pembuatan baterai kendaraan listrik memerlukan penambangan nikel yang memengaruhi ekosistem; sedangkan pembakaran fosil berlebih meningkatkan emisi CO₂.'
+  },
+  {
+    id: 'q12',
+    type: 'short',
+    difficulty: 'Sulit',
+    competency: 'Menghitung persentase ketergantungan energi fosil',
+    question: 'Dalam penyelidikan di suatu kampung yang melibatkan 20 warga sebagai responden, tercatat sebanyak 15 warga menggunakan kendaraan berbahan bakar bensin (BBM) setiap hari. Berapa persen (%) tingkat penggunaan BBM di kampung tersebut? (Tulis angkanya saja)',
+    acceptedAnswers: ['75', '75%'],
+    placeholder: 'Contoh: 50',
+    explanation: 'Menggunakan rumus persentase pada halaman 118: <code>(15 ÷ 20) × 100% = 75%</code>. Jadi, 75% warga menggunakan BBM.'
+  }
+];
+
+let activeQuizList = [];
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz() {
+  const nameVal = document.getElementById('studentNameInput').value.trim();
+  document.getElementById('quizStudentDisplay').textContent = `Peserta: ${nameVal || 'Siswa Kelas VI'}`;
+
+  // Acak seluruh urutan soal (Fisher-Yates)
+  const shuffled = shuffleArray(questionBank);
+
+  activeQuizList = shuffled.map(q => {
+    const item = JSON.parse(JSON.stringify(q));
+    if (item.type === 'mc') {
+      const correctText = item.options[item.answer];
+      item.options = shuffleArray(item.options);
+      item.answer = item.options.indexOf(correctText);
+    } else if (item.type === 'match') {
+      item.shuffledRights = shuffleArray(item.pairs.map(p => p.right));
+    }
+    return item;
+  });
+
+  renderQuizQuestions();
+  document.getElementById('quizIntro').style.display = 'none';
+  document.getElementById('quizResultArea').style.display = 'none';
+  document.getElementById('quizActiveArea').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuizQuestions() {
+  const listEl = document.getElementById('quizQuestionsList');
+  listEl.innerHTML = activeQuizList.map((q, idx) => {
+    const diffClass = q.difficulty === 'Mudah' ? 'diff-mudah' : (q.difficulty === 'Sedang' ? 'diff-sedang' : 'diff-sulit');
+    const typeLabel = q.type === 'mc' ? 'Pilihan Ganda' : (q.type === 'tf' ? 'Benar / Salah' : (q.type === 'match' ? 'Menjodohkan' : 'Isian Singkat'));
+
+    let inputHTML = '';
+    if (q.type === 'mc') {
+      inputHTML = q.options.map((opt, oIdx) => `
+        <label class="quiz-radio-label">
+          <input type="radio" name="ans_${idx}" value="${oIdx}">
+          <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+        </label>
+      `).join('');
+    } else if (q.type === 'tf') {
+      inputHTML = `
+        <label class="quiz-radio-label">
+          <input type="radio" name="ans_${idx}" value="true">
+          <span><strong>Benar</strong></span>
+        </label>
+        <label class="quiz-radio-label">
+          <input type="radio" name="ans_${idx}" value="false">
+          <span><strong>Salah</strong></span>
+        </label>
+      `;
+    } else if (q.type === 'short') {
+      inputHTML = `
+        <input type="text" class="short-input" name="ans_${idx}" placeholder="${q.placeholder || 'Tulis jawabanmu...'}" autocomplete="off">
+      `;
+    } else if (q.type === 'match') {
+      inputHTML = q.pairs.map((pair, pIdx) => `
+        <div class="match-row">
+          <div><strong>${pIdx + 1}.</strong> ${pair.left}</div>
+          <div>
+            <select class="match-select" name="ans_${idx}_${pIdx}">
+              <option value="">-- Pilih Pasangan --</option>
+              ${q.shuffledRights.map(r => `<option value="${r}">${r}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    return `
+      <div class="quiz-q-card">
+        <div class="quiz-meta">
+          <span class="step-badge" style="margin:0;">Soal ${idx + 1}</span>
+          <span class="diff-badge ${diffClass}">${q.difficulty}</span>
+          <span class="type-badge">${typeLabel}</span>
+        </div>
+        <p style="font-weight:700;font-size:1.02rem;margin-bottom:12px;">${q.question}</p>
+        ${inputHTML}
+      </div>
+    `;
+  }).join('');
+}
+
+function gradeQuiz() {
+  const form = document.getElementById('quizForm');
+  let correct = 0;
+  const total = activeQuizList.length;
+  const reviewHTML = [];
+
+  activeQuizList.forEach((q, idx) => {
+    let isCorrect = false;
+    let userAnsDisplay = '<em>(Tidak dijawab)</em>';
+    let correctAnsDisplay = '';
+
+    if (q.type === 'mc') {
+      const checked = form.querySelector(`input[name="ans_${idx}"]:checked`);
+      correctAnsDisplay = `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+      if (checked) {
+        const val = parseInt(checked.value, 10);
+        userAnsDisplay = `${String.fromCharCode(65 + val)}. ${q.options[val]}`;
+        if (val === q.answer) isCorrect = true;
+      }
+    } else if (q.type === 'tf') {
+      const checked = form.querySelector(`input[name="ans_${idx}"]:checked`);
+      correctAnsDisplay = q.answer ? 'Benar' : 'Salah';
+      if (checked) {
+        const val = checked.value === 'true';
+        userAnsDisplay = val ? 'Benar' : 'Salah';
+        if (val === q.answer) isCorrect = true;
+      }
+    } else if (q.type === 'short') {
+      const inputEl = form.querySelector(`input[name="ans_${idx}"]`);
+      const rawVal = inputEl ? inputEl.value.trim() : '';
+      correctAnsDisplay = q.acceptedAnswers[0].toUpperCase();
+      if (rawVal) {
+        userAnsDisplay = rawVal;
+        const normalized = rawVal.toLowerCase().replace(/\s+/g, ' ');
+        if (q.acceptedAnswers.some(acc => acc.toLowerCase() === normalized)) {
+          isCorrect = true;
+        }
+      }
+    } else if (q.type === 'match') {
+      let allMatch = true;
+      const userPairs = [];
+      const correctPairs = [];
+      q.pairs.forEach((pair, pIdx) => {
+        const sel = form.querySelector(`select[name="ans_${idx}_${pIdx}"]`);
+        const chosen = sel ? sel.value : '';
+        userPairs.push(`${pair.left} → <strong>${chosen || '(Kosong)'}</strong>`);
+        correctPairs.push(`${pair.left} → <strong>${pair.right}</strong>`);
+        if (chosen !== pair.right) allMatch = false;
+      });
+      isCorrect = allMatch;
+      userAnsDisplay = '<br>' + userPairs.join('<br>');
+      correctAnsDisplay = '<br>' + correctPairs.join('<br>');
+    }
+
+    if (isCorrect) correct++;
+
+    reviewHTML.push(`
+      <div class="quiz-q-card" style="border-color:${isCorrect ? '#86efac' : '#fda4af'};background:${isCorrect ? '#f0fdf4' : '#fff1f2'};">
+        <div class="quiz-meta">
+          <span class="step-badge" style="margin:0;background:${isCorrect ? '#16a34a' : '#e11d48'};">Soal ${idx + 1} • ${isCorrect ? 'BENAR ✅' : 'SALAH ❌'}</span>
+          <span class="diff-badge">${q.difficulty}</span>
+        </div>
+        <p style="font-weight:700;margin-bottom:8px;">${q.question}</p>
+        <p style="font-size:0.9rem;margin-bottom:4px;">Jawaban Kamu: ${userAnsDisplay}</p>
+        <p style="font-size:0.9rem;margin-bottom:8px;color:#0f766e;">Kunci Jawaban: <strong>${correctAnsDisplay}</strong></p>
+        <div style="background:#ffffff;padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:0.88rem;">
+          <strong>💡 Pembahasan:</strong> ${q.explanation}
+        </div>
+      </div>
+    `);
+  });
+
+  const wrong = total - correct;
+  const score = Math.round((correct / total) * 100);
+
+  document.getElementById('finalScoreNum').textContent = score;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('totalCount').textContent = total;
+
+  let title = '';
+  let msg = '';
+  if (score >= 85) {
+    title = '🌟 Luar Biasa! Kamu Duta Energi Masa Depan!';
+    msg = 'Pemahamanmu tentang energi fosil, energi terbarukan, dan energi bersih sangat matang. Terus terapkan kebiasaan hemat energi di rumah dan sekolah!';
+  } else if (score >= 70) {
+    title = '👏 Bagus Sekali! Pemahamanmu Sudah Baik!';
+    msg = 'Kamu sudah menguasai sebagian besar konsep Bab 5. Periksa kembali beberapa pembahasan soal yang masih keliru agar pemahamanmu semakin sempurna.';
+  } else {
+    title = '💪 Tetap Semangat! Ayo Ulas Kembali Materinya!';
+    msg = 'Jangan menyerah! Baca kembali rangkuman pada Subbab A, B, dan C, coba simulasi interaktifnya, lalu klik tombol Ulangi Ujian untuk meningkatkan nilaimu.';
+  }
+
+  document.getElementById('feedbackTitle').textContent = title;
+  document.getElementById('feedbackMessage').textContent = msg;
+  document.getElementById('reviewContainer').innerHTML = reviewHTML.join('');
+
+  document.getElementById('quizActiveArea').style.display = 'none';
+  document.getElementById('quizResultArea').style.display = 'block';
+
+  quizCompleted = true;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadWatermark();
+  runFossilCalc(18, 16, 4, 20, null);
+  showRenewSim('waduk', null);
+  renderGuidedPractice();
+  updateProgress();
+});
+</script>
+</body>
+</html>
